@@ -1,0 +1,14 @@
+partdown 3
+part "Burghiu cu mandrină" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param d = 12 mm in 6..13 mm "Diametrul burghiului"
+  sketch half on xz { profile = polygon([[0, 200 mm], [d / 2, 200 mm + d * 0.29], [d / 2, 302 mm], [11 mm, 306 mm], [17 mm, 322 mm], [17 mm, 351.5 mm], [0, 351.5 mm]]) }
+  tool = revolve(half, axis: y)
+  flute_a = cut(along: helix(d: d * 0.98, pitch: d * 3.2, turns: 84 mm / (d * 3.2), about: place(origin: [0, 0, 207 mm], z: [0, 0, 1], x: [1, 0, 0])), d: d * 0.42)
+  flute_b = cut(along: helix(d: d * 0.98, pitch: d * 3.2, turns: 84 mm / (d * 3.2), about: place(origin: [0, 0, 207 mm], z: [0, 0, 1], x: [-1, 0, 0])), d: d * 0.42)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spin = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

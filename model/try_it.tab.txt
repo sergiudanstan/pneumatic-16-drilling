@@ -1,0 +1,130 @@
+{
+ "title": "Try it",
+ "about": "Strânge, găurește de două ori",
+ "show": "world",
+ "format": "4.158",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "design": {
+  "fixed": true
+ },
+ "joints": {
+  "clamp_close": {
+   "friction": "3 N·m",
+   "sound": "plain"
+  },
+  "traverse": {
+   "friction": "60 N",
+   "sound": "plain"
+  },
+  "feed": {
+   "friction": "150 N",
+   "sound": "plain"
+  },
+  "spindle": {
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "28 deg",
+   "16 deg"
+  ],
+  "at": [
+   0,
+   "-40 mm",
+   "250 mm"
+  ],
+  "span": "1400 mm"
+ },
+ "scenes": [
+  {
+   "title": "Găurește piesa",
+   "duration": "11 s",
+   "expect": [],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.1 s",
+     "for": "0.6 s",
+     "drive": "clamp_close",
+     "to": "0 deg",
+     "most": "40 N·m",
+     "button": "Găurește piesa",
+     "restarts": true
+    },
+    {
+     "t": "0.8 s",
+     "for": "9.0 s",
+     "drive": "spindle",
+     "to": "18000 deg",
+     "most": "10 N·m"
+    },
+    {
+     "t": "1.0 s",
+     "for": "0.6 s",
+     "drive": "feed",
+     "to": "46 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "1.7 s",
+     "for": "1.6 s",
+     "drive": "feed",
+     "to": "90 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "3.5 s",
+     "for": "0.7 s",
+     "drive": "feed",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.0 s",
+     "drive": "traverse",
+     "to": "110 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "5.4 s",
+     "for": "0.6 s",
+     "drive": "feed",
+     "to": "46 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "6.1 s",
+     "for": "1.6 s",
+     "drive": "feed",
+     "to": "90 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "drive": "feed",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "8.7 s",
+     "for": "1.1 s",
+     "drive": "traverse",
+     "to": "-110 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "9.9 s",
+     "for": "0.6 s",
+     "drive": "clamp_close",
+     "to": "70 deg",
+     "most": "40 N·m"
+    }
+   ]
+  }
+ ]
+}

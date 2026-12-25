@@ -1,0 +1,11 @@
+partdown 3
+part "Pupitru cu două mâini" {
+  material "1018 steel"
+  color "#e2c23a"
+  made by laser then bend then coat
+
+  param width = 760 mm in 700..800 mm "Lățime"
+  sketch profile on yz(-width / 2) { outline = polygon([[-300 mm, 0], [-210 mm, 0], [-210 mm, 40 mm], [-300 mm, 40 mm]], corner: 3 mm) }
+  box = extrude(profile, width)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

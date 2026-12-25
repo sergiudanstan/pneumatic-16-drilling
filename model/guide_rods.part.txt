@@ -1,0 +1,11 @@
+partdown 3
+part "Tije de ghidare" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+
+  param rod_d = 16 mm in 14..16 mm "Diametru"
+  sketch plan on xy(268 mm) { outline = circle(d: rod_d, center: [-36 mm, 15 mm]) }
+  rod = extrude(plan, 294 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

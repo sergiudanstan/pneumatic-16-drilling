@@ -1,0 +1,17 @@
+partdown 3
+part "Batiu" {
+  material "1018 steel"
+  color "#3f4a55"
+  made by saw then weld then coat
+
+  param tall = 780 mm in 700..850 mm "Înălțime"
+  sketch leg_plan on xy(-25 mm) { outline = repeat(rect(70 mm, 70 mm, corner: 5 mm), at: grid(center: [0, -30 mm], count: [2, 2], step: [830 mm, 430 mm])) }
+  legs = extrude(leg_plan, tall, down: true)
+  sketch foot_plan on xy(-25 mm - tall) { outline = repeat(rect(110 mm, 110 mm, corner: 8 mm), at: grid(center: [0, -30 mm], count: [2, 2], step: [830 mm, 430 mm])) }
+  feet = extrude(foot_plan, 12 mm)
+  sketch ring_plan on xy(-25 mm) { outline = rect(890 mm, 490 mm, center: [0, -30 mm]) - rect(780 mm, 380 mm, center: [0, -30 mm]) }
+  ring_top = extrude(ring_plan, 70 mm, down: true)
+  sketch tie_plan on xy(-600 mm) { outline = rect(880 mm, 480 mm, center: [0, -30 mm]) - rect(790 mm, 390 mm, center: [0, -30 mm]) }
+  ring_low = extrude(tie_plan, 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

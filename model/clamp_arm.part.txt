@@ -1,0 +1,19 @@
+partdown 3
+part "Braț de strângere" {
+  material "4140 steel"
+  color "#e8a02b"
+  made by machine then coat
+
+  param reach = 80 mm in 70..90 mm "Lungimea brațului"
+  sketch side on yz(-9 mm) { outline = polygon([[34 mm, 76 mm], [34 mm, 94 mm], [10 mm, 96 mm], [25 mm - reach - 12 mm, 90 mm], [25 mm - reach - 12 mm, 76 mm]], corner: 2 mm) }
+  arm = extrude(side, 18 mm)
+  sketch pin_plan on yz(-22 mm) { outline = circle(d: 9.6 mm, center: [25 mm, 85 mm]) }
+  pin = extrude(pin_plan, 44 mm)
+  // Rubber-faced clamping screw
+  sketch pad_plan on xy(52.1 mm) { outline = circle(d: 15 mm, center: [0, 25 mm - reach]) }
+  pad = extrude(pad_plan, 9 mm)
+  sketch screw_plan on xy(58 mm) { outline = circle(d: 8 mm, center: [0, 25 mm - reach]) }
+  screw = extrude(screw_plan, 44 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 25 mm, 85 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

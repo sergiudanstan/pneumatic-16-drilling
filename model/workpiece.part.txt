@@ -1,0 +1,13 @@
+partdown 3
+part "Piesă în V (1)" {
+  material "6061-T6"
+  color "#d8c9a0"
+  made by machine
+
+  param height = 130 mm in 120..135 mm "Înălțime"
+  sketch profile on xz(31 mm) { outline = polygon([[-140 mm, 20 mm], [140 mm, 20 mm], [140 mm, 20 mm + height], [80 mm, 20 mm + height], [80 mm, 52 mm], [-80 mm, 52 mm], [-80 mm, 20 mm + height], [-140 mm, 20 mm + height]]) }
+  body = extrude(profile, 48 mm)
+  soft = chamfer(edges(body.front) + edges(body.back), 1.2 mm)
+  bores = hole(xy(20 mm + height), at: [[-110 mm, -55 mm], [110 mm, -55 mm]], d: 12.3 mm, depth: 42 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Montant (5)" {
+  material "1018 steel"
+  color "#7b8791"
+  made by saw then weld then coat
+
+  param thick = 22 mm in 18..22 mm "Grosime"
+  sketch profile on yz(390 mm) { outline = polygon([[-20 mm, 0], [215 mm, 0], [178 mm, 462 mm], [62 mm, 462 mm]], corner: 6 mm) }
+  web = extrude(profile, 22 mm)
+  sketch foot_plan on xy { outline = rect(72 mm, 235 mm, center: [426 mm, 97.5 mm], corner: 6 mm) }
+  foot = extrude(foot_plan, 18 mm)
+  bolts = hole(foot.top, at: [[437 mm, 15 mm], [437 mm, 180 mm]], d: 13 mm)
+  beam_bolts = hole(web.right, at: [[90 mm, 376 mm], [150 mm, 376 mm], [90 mm, 424 mm], [150 mm, 424 mm]], d: 14 mm, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

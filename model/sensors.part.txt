@@ -1,0 +1,11 @@
+partdown 3
+part "Senzori de capăt" {
+  material "ABS"
+  color "#22272c"
+  bought
+
+  param length = 30 mm in 25..35 mm "Lungime"
+  sketch plan on xz(-82 mm) { outline = rect(length, 9 mm, center: [-275 mm, 428 mm]) }
+  body = extrude(plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

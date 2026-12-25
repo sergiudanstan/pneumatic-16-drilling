@@ -1,0 +1,14 @@
+partdown 3
+part "Suport de piesă (10)" {
+  material "4140 steel"
+  color "#8a949c"
+  made by machine
+
+  param length = 330 mm in 320..350 mm "Lungime"
+  sketch plan on xy { outline = rect(length, 78 mm, center: [0, -55 mm], corner: 4 mm) }
+  plate = extrude(plan, 20 mm)
+  // End stops and rear locators
+  sketch stops on xy(19 mm) { outline = rect(20 mm, 78 mm, center: [-151 mm, -55 mm]) + rect(20 mm, 78 mm, center: [151 mm, -55 mm]) + rect(40 mm, 8 mm, center: [-110 mm, -20 mm]) + rect(40 mm, 8 mm, center: [110 mm, -20 mm]) }
+  locators = extrude(stops, 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

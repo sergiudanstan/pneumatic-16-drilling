@@ -1,0 +1,16 @@
+partdown 3
+part "Motorul burghiului (4)" {
+  material "Cast iron" (density: 4500 kg/m3)
+  color "#2f6fa8"
+  bought
+
+  param d = 80 mm in 70..84 mm "Diametru"
+  sketch body_plan on xy(518 mm) { outline = circle(d: d, center: [0, -55 mm]) - move(spin(rect(3 mm, 7 mm, center: [d / 2, 0]), count: 24), by: [0, -55 mm]) }
+  body = extrude(body_plan, 118 mm)
+  sketch cap_plan on xy(634 mm) { outline = circle(d: d + 2 mm, center: [0, -55 mm]) }
+  cap = extrude(cap_plan, 18 mm)
+  soft = fillet(edges(cap.top), 6 mm)
+  sketch flange_plan on xy(518 mm) { outline = rect(86 mm, 86 mm, center: [0, -57 mm], corner: 8 mm) }
+  flange = extrude(flange_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

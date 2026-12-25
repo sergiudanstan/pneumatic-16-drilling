@@ -1,0 +1,11 @@
+partdown 3
+part "Tija amortizorului" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+
+  param d = 14 mm in 10..14 mm "Diametru"
+  sketch plan on xy(440 mm) { outline = circle(d: d, center: [-98 mm, 2 mm]) }
+  rod = extrude(plan, 154 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Sanie și jug (3)" {
+  material "7075-T6"
+  color "#8d979f"
+  made by machine
+
+  param width = 190 mm in 180..200 mm "Lățime"
+  // Plate that rides on the rail and carries the yoke
+  sketch plate_plan on xz(-68 mm) { outline = rect(width, 120 mm, center: [0, 400 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, 20 mm)
+  sketch runner_plan on xz(-82 mm) { outline = rect(150 mm, 16 mm, center: [0, 423 mm]) + rect(150 mm, 16 mm, center: [0, 377 mm]) }
+  runners = extrude(runner_plan, 15 mm)
+  sketch spine_plan on xz(-68 mm) { outline = rect(112 mm, 330 mm, center: [0, 415 mm], corner: 4 mm) }
+  spine = extrude(spine_plan, 20 mm)
+  sketch top_plan on xy(562 mm) { outline = rect(112 mm, 62 mm, center: [0, 27 mm], corner: 4 mm) }
+  yoke_top = extrude(top_plan, 18 mm)
+  sketch low_plan on xy(250 mm) { outline = rect(112 mm, 62 mm, center: [0, 27 mm], corner: 4 mm) }
+  yoke_low = extrude(low_plan, 18 mm)
+  bolts = hole(plate.front, at: [[-78 mm, 440 mm], [78 mm, 440 mm], [-78 mm, 360 mm], [78 mm, 360 mm]], d: 11 mm, depth: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

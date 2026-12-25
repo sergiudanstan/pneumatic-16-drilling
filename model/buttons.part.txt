@@ -1,0 +1,12 @@
+partdown 3
+part "Butoane de pornire" {
+  material "ABS"
+  color "#c22f2f"
+  bought
+
+  param d = 44 mm in 40..50 mm "Diametru"
+  sketch plan on xy(40 mm) { outline = circle(d: d, center: [-300 mm, -255 mm]) }
+  left = extrude(plan, 24 mm)
+  soft = fillet(edges(left.top), 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

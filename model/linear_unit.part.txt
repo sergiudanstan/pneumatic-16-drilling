@@ -1,0 +1,22 @@
+partdown 3
+part "Unitate liniară fără tijă (2)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  bought
+
+  param length = 780 mm in 780..780 mm "Lungime"
+  sketch profile on yz(-length / 2) {
+    body = rect(76 mm, 76 mm, center: [120 mm, 400 mm], corner: 4 mm)
+    slots = rect(8 mm, 8 mm, center: [86 mm, 372 mm]) + rect(8 mm, 8 mm, center: [86 mm, 428 mm]) + rect(8 mm, 8 mm, center: [104 mm, 434 mm]) + rect(8 mm, 8 mm, center: [136 mm, 434 mm]) + rect(8 mm, 8 mm, center: [154 mm, 380 mm]) + rect(8 mm, 8 mm, center: [154 mm, 420 mm])
+    outline = body - slots
+  }
+  beam = extrude(profile, length)
+  sketch cap_a on yz(-length / 2) { outline = rect(84 mm, 84 mm, center: [120 mm, 400 mm], corner: 5 mm) }
+  cap_left = extrude(cap_a, 42 mm)
+  sketch cap_b on yz(length / 2 - 42 mm) { outline = rect(84 mm, 84 mm, center: [120 mm, 400 mm], corner: 5 mm) }
+  cap_right = extrude(cap_b, 42 mm)
+  sketch rail_plan on yz(-length / 2 + 42 mm) { outline = rect(12 mm, 24 mm, center: [77 mm, 400 mm]) }
+  rail = extrude(rail_plan, length - 84 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Terminal de distribuitoare" {
+  material "6061-T6"
+  color "#3d4650"
+  bought
+
+  param valves: count = 5 in 3..5 "Număr de distribuitoare"
+  sketch base_plan on yz(412 mm) { outline = rect(150 mm, 74 mm, center: [105 mm, 250 mm], corner: 4 mm) }
+  manifold = extrude(base_plan, 20 mm)
+  sketch slice_plan on yz(431 mm) { slices = repeat(rect(22 mm, 64 mm, center: [105 mm, 250 mm], corner: 3 mm), at: row(from: [-13 mm * (valves - 1), 0], to: [13 mm * (valves - 1), 0], count: valves)) }
+  slices = extrude(slice_plan, 32 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

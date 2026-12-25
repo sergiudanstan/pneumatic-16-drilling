@@ -1,0 +1,22 @@
+partdown 3
+part "Sistem de strângere cu pârghie (9)" {
+  material "6061-T6"
+  color "#3d4650"
+  bought
+
+  param width = 40 mm in 36..44 mm "Lățime"
+  sketch cyl_plan on xy(-190 mm) { outline = circle(d: 46 mm, center: [0, 25 mm]) }
+  cylinder = extrude(cyl_plan, 192 mm)
+  sketch post_plan on xy { outline = rect(width, 34 mm, center: [0, 25 mm], corner: 3 mm) }
+  post = extrude(post_plan, 66 mm)
+  sketch foot_plan on xy { outline = rect(84 mm, 46 mm, center: [0, 25 mm], corner: 5 mm) }
+  foot = extrude(foot_plan, 12 mm)
+  foot_bolts = hole(foot.top, at: [[-32 mm, 25 mm], [32 mm, 25 mm]], d: 9 mm, depth: 6 mm)
+  sketch ears_plan on yz(-20 mm) { outline = polygon([[10 mm, 60 mm], [40 mm, 60 mm], [36 mm, 98 mm], [14 mm, 98 mm]], corner: 4 mm) }
+  ear_left = extrude(ears_plan, 9 mm)
+  sketch ears_plan_b on yz(11 mm) { outline = polygon([[10 mm, 60 mm], [40 mm, 60 mm], [36 mm, 98 mm], [14 mm, 98 mm]], corner: 4 mm) }
+  ear_right = extrude(ears_plan_b, 9 mm)
+  pin = hole(ear_right.right, at: [25 mm, 85 mm], d: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 25 mm, 85 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

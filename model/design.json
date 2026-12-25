@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T19:00:00Z"
+ },
+ "title": "Dispozitiv de găurit piese în V",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Strânge, găurește de două ori"
+  },
+  {
+   "title": "Build it",
+   "about": "Ce cumperi și cum montezi"
+  },
+  {
+   "title": "Estimate feed",
+   "about": "Estimate: forța și timpul de găurire"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-25T17:40:04.804Z"}
+}

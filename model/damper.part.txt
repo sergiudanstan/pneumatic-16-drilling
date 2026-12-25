@@ -1,0 +1,18 @@
+partdown 3
+part "Cilindru hidraulic de amortizare (7)" {
+  material "1018 steel"
+  color "#30363d"
+  bought
+
+  param d = 34 mm in 30..34 mm "Diametru"
+  sketch tube_plan on xy(300 mm) { outline = circle(d: d, center: [-98 mm, 2 mm]) }
+  tube = extrude(tube_plan, 200 mm)
+  sketch bore_plan on xy(500 mm) { outline = circle(d: 14.8 mm, center: [-98 mm, 2 mm]) }
+  bore = cut(bore_plan, depth: 185 mm)
+  sketch collar_plan on xy(470 mm) { outline = circle(d: 38 mm, center: [-98 mm, 2 mm]) - circle(d: 20 mm, center: [-98 mm, 2 mm]) }
+  collar = extrude(collar_plan, 16 mm)
+  // Bracket to the carriage plate
+  sketch bracket_plan on xy(348 mm) { outline = rect(34 mm, 38 mm, center: [-98 mm, 29 mm]) }
+  bracket = extrude(bracket_plan, 26 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

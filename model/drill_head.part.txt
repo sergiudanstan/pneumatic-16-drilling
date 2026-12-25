@@ -1,0 +1,25 @@
+partdown 3
+part "Unitate verticală (8)" {
+  material "6061-T6"
+  color "#d5d9d6"
+  bought
+
+  param tall = 140 mm in 120..140 mm "Înălțimea corpului"
+  sketch body_plan on xy(410 mm) { outline = rect(114 mm, 42 mm, center: [0, 15 mm], corner: 4 mm) - circle(d: 16.6 mm, center: [-36 mm, 15 mm]) - circle(d: 16.6 mm, center: [36 mm, 15 mm]) }
+  body = extrude(body_plan, tall)
+  // Spindle housing with a tapered nose
+  sketch house_plan on xy(400 mm) { outline = polygon([[-52 mm, -5 mm], [-52 mm, -70 mm], [-34 mm, -104 mm], [34 mm, -104 mm], [52 mm, -70 mm], [52 mm, -5 mm]], corner: 4 mm) }
+  housing = extrude(house_plan, 118 mm)
+  sketch quill_plan on xy(352 mm) { outline = circle(d: 46 mm, center: [0, -55 mm]) }
+  quill = extrude(quill_plan, 49 mm)
+  // Arm that pushes the cushioning cylinder's rod
+  sketch riser_plan on xy(500 mm) { outline = rect(20 mm, 26 mm, center: [-66 mm, 2 mm]) }
+  riser = extrude(riser_plan, 106 mm)
+  sketch arm_plan on xy(594 mm) { outline = rect(60 mm, 26 mm, center: [-86 mm, 2 mm], corner: 3 mm) }
+  arm = extrude(arm_plan, 12 mm)
+  sketch link_plan on xy(500 mm) { outline = rect(24 mm, 26 mm, center: [-64 mm, 2 mm]) }
+  link = extrude(link_plan, 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spin = place(origin: [0, -55 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
